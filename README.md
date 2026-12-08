@@ -19,7 +19,7 @@ Welcome to my portfolio repository. This collection highlights end-to-end data c
 
 ![Olist Dashboard Preview](01-end-to-end-data-analysis/assets/dashboard_overview.png)
 
-📂 **[Explore Project Folder](./01-end-to-end-data-analysis)** | 📓 **[View EDA & Validation Notebook](./01-end-to-end-data-analysis/notebooks/01_eda_and_validation.ipynb)** | 📊 **[View Interactive Dashboard](#)**
+📂 **[Explore Project Folder](https://drive.google.com/drive/folders/1UHFLnpaASWAmfAlVcaDYA3XbtlzBUIcf?usp=drive_link)** | 📓 **[View EDA & Validation Notebook](./01-end-to-end-data-analysis/notebooks/01_eda_and_validation.ipynb)** | 📊 **[View Interactive Dashboard](#)**
 
 * **Business Objective:** Diagnose revenue concentration, delivery SLA bottlenecks, payment installment behavior, and customer churn drivers across ~100,000 orders and 9 relational tables.
 * **Data Engineering & Validation:**

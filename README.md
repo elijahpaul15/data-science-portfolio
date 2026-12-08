@@ -19,14 +19,17 @@ Welcome to my portfolio repository. This collection highlights end-to-end data c
 
 ![Olist Dashboard Preview](01-end-to-end-data-analysis/assets/dashboard_overview.png)
 
-📂 **[Explore Full Case Study, SQL Pipeline & Code](./01-end-to-end-data-analysis)** | 📊 **[View Interactive Dashboard](#)**
+📂 **[Explore Project Folder](./01-end-to-end-data-analysis)** | 📓 **[View EDA & Validation Notebook](./01-end-to-end-data-analysis/notebooks/01_eda_and_validation.ipynb)** | 📊 **[View Interactive Dashboard](#)**
 
-* **Business Objective:** Diagnose revenue concentration, delivery SLA bottlenecks, and customer churn drivers across ~100,000 orders and 9 relational tables.
-* **Approach:** Ingested raw CSVs into **DuckDB**, resolved schema traps (deduplicating zip-code coordinates, isolating `customer_unique_id`, and filtering incomplete trailing months), and modeled a 6-table **Star Schema** for **Power BI**.
-* **Key Findings:**
-  * Late deliveries dropped average review scores from **4.29 to 2.27**, driven primarily by interstate carrier transit delays outside São Paulo.
-  * True repeat purchase rate sat at **3.1%**, pinpointing a major post-purchase retention gap among high-value first-time buyers.
-* **Tools:** `SQL`, `DuckDB`, `Python`, `Power BI (DAX)`
+* **Business Objective:** Diagnose revenue concentration, delivery SLA bottlenecks, payment installment behavior, and customer churn drivers across ~100,000 orders and 9 relational tables.
+* **Data Engineering & Validation:**
+  * Built an in-memory **DuckDB** and **Pandas** validation pipeline (`01_eda_and_validation.ipynb`) verifying primary-key uniqueness, referential integrity, and Star Schema grain (`fact_orders`, `fact_order_items`, `dim_customers`, `dim_sellers`, `dim_products`, `dim_date`).
+  * Resolved key schema traps: isolated `customer_unique_id` for true retention metrics, deduplicated ZIP-prefix geolocation via median coordinates, separated **GMV** from **Net Realized Revenue** (excluding `canceled`/`unavailable` orders), and flagged incomplete trailing export months (Sept–Oct 2018).
+  * Exported 14 BI-ready marts and analytical views (`v_monthly_growth`, `v_logistics_by_seller_state`, `v_review_delay_score`, `customer_rfm_segments`) in **CSV and ZSTD Parquet** formats.
+* **Analytical Scope & Findings:**
+  * Quantified how interstate carrier transit times and `delivery_delay_days` degrade customer `review_score` across delay bands.
+  * Measured true repeat purchase behavior at the `customer_unique_id` grain and segmented buyers into **Champions, Loyal, At Risk, and Hibernating** tiers via quintile RFM scoring.
+* **Tools:** `SQL`, `DuckDB`, `Python (Pandas, NumPy, Seaborn)`, `Power BI (DAX)`
 
 ---
 

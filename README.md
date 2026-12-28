@@ -10,7 +10,7 @@ Welcome to my portfolio repository. This collection highlights end-to-end data c
 
 ### Featured Projects
 1. **[End-to-End Data Analysis: E-Commerce Revenue, Logistics SLA & Retention (Olist)](#1-end-to-end-data-analysis-e-commerce-revenue-logistics-sla--retention-olist)** *(Completed)*
-2. **Analytics Engineering with dbt** *(In Progress)*
+2. **[Analytics Engineering with dbt (TheLook eCommerce)](#2-analytics-engineering-with-dbt-thelook-ecommerce) *(Completed)*
 3. **Advanced Analysis: A/B Testing & Cohort Retention** *(Upcoming)*
 
 ---
